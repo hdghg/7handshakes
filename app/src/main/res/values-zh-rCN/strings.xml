@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">接收者</string>
     <string name="new_gratitude_scan_qr">扫描二维码</string>
     <string name="new_gratitude_from_contacts">从联系人选择</string>
-    <string name="qr_scan_failed">二维码扫描失败：%1$s</string>
+    <string name="qr_scan_no_camera">扫描二维码需要相机权限</string>
     <string name="new_gratitude_empty_receiver">接收者不能为空</string>
     <string name="new_gratitude_cannot_create_contact">无法创建联系人</string>
     <string name="new_gratitude_no_identity">请先添加身份</string>

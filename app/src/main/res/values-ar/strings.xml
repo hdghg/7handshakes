@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">المستلم</string>
     <string name="new_gratitude_scan_qr">مسح QR</string>
     <string name="new_gratitude_from_contacts">من جهات الاتصال</string>
-    <string name="qr_scan_failed">فشل مسح رمز QR: %1$s</string>
+    <string name="qr_scan_no_camera">يلزم الوصول إلى الكاميرا لمسح رمز QR</string>
     <string name="new_gratitude_empty_receiver">لا يمكن ترك المستلم فارغًا</string>
     <string name="new_gratitude_cannot_create_contact">تعذّر إنشاء جهة الاتصال</string>
     <string name="new_gratitude_no_identity">أضف هوية أولًا</string>

@@ -38,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -55,7 +54,7 @@ import io.github.hdghg.sevenhandshakes.data.RATE_LEVELS
 import io.github.hdghg.sevenhandshakes.ui.NewGratitudeTopAppBar
 import io.github.hdghg.sevenhandshakes.ui.GoldStar
 import io.github.hdghg.sevenhandshakes.ui.rateDescriptionOf
-import io.github.hdghg.sevenhandshakes.util.QrScanner
+import io.github.hdghg.sevenhandshakes.util.rememberQrScanner
 import kotlinx.coroutines.launch
 
 @Composable
@@ -74,19 +73,16 @@ fun NewGratitudeScreen(
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val contacts by viewModel.contacts.collectAsStateWithLifecycle()
         var showContactPicker by rememberSaveable { mutableStateOf(false) }
-        val context = LocalContext.current
         val resources = LocalResources.current
         val scope = rememberCoroutineScope()
-        val scanQr: () -> Unit = {
-            QrScanner.scanQr(
-                context = context,
+        val scanQr =
+            rememberQrScanner(
                 onSuccess = viewModel::receiverScanned,
-                onFail = { e ->
-                    val message = resources.getString(R.string.qr_scan_failed, e.message.orEmpty())
+                onFail = {
+                    val message = resources.getString(R.string.qr_scan_no_camera)
                     scope.launch { snackbarHostState.showSnackbar(message) }
                 },
             )
-        }
         Column(
             horizontalAlignment = Alignment.Start,
             modifier = modifier.padding(paddingValues),

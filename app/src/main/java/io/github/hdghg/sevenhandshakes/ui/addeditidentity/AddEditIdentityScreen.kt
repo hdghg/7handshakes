@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,7 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hdghg.sevenhandshakes.R
 import io.github.hdghg.sevenhandshakes.ui.AddEditIdentityTopAppBar
 import io.github.hdghg.sevenhandshakes.ui.FieldSourceButton
-import io.github.hdghg.sevenhandshakes.util.QrScanner
+import io.github.hdghg.sevenhandshakes.util.rememberQrScanner
 import kotlinx.coroutines.launch
 
 @Composable
@@ -46,25 +45,23 @@ fun AddEditIdentityScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
+    val scanQr =
+        rememberQrScanner(
+            onSuccess = viewModel::updatePrivateKey,
+            onFail = {
+                val message = resources.getString(R.string.qr_scan_no_camera)
+                scope.launch { snackbarHostState.showSnackbar(message) }
+            },
+        )
     AddEditIdentityContent(
         uiState = uiState,
         onBack = onBack,
         onSave = viewModel::complete,
         onPrivateKeyChange = viewModel::updatePrivateKey,
         onGenerate = viewModel::generatePrivateKey,
-        onScanQr = {
-            QrScanner.scanQr(
-                context = context,
-                onSuccess = viewModel::updatePrivateKey,
-                onFail = { e ->
-                    val message = resources.getString(R.string.qr_scan_failed, e.message.orEmpty())
-                    scope.launch { snackbarHostState.showSnackbar(message) }
-                },
-            )
-        },
+        onScanQr = scanQr,
         onNameChange = viewModel::updateName,
         modifier = modifier,
         snackbarHostState = snackbarHostState,

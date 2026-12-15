@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">Alıcı</string>
     <string name="new_gratitude_scan_qr">QR tara</string>
     <string name="new_gratitude_from_contacts">Kişilerden</string>
-    <string name="qr_scan_failed">QR taranamadı: %1$s</string>
+    <string name="qr_scan_no_camera">QR kodu taramak için kamera erişimi gerekiyor</string>
     <string name="new_gratitude_empty_receiver">Alıcı boş olamaz</string>
     <string name="new_gratitude_cannot_create_contact">Kişi oluşturulamadı</string>
     <string name="new_gratitude_no_identity">Önce bir kimlik ekleyin</string>

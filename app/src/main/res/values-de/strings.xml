@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">Empfänger</string>
     <string name="new_gratitude_scan_qr">QR scannen</string>
     <string name="new_gratitude_from_contacts">Aus Kontakten</string>
-    <string name="qr_scan_failed">QR-Scan fehlgeschlagen: %1$s</string>
+    <string name="qr_scan_no_camera">Zum Scannen eines QR-Codes wird Zugriff auf die Kamera benötigt</string>
     <string name="new_gratitude_empty_receiver">Der Empfänger darf nicht leer sein</string>
     <string name="new_gratitude_cannot_create_contact">Kontakt konnte nicht erstellt werden</string>
     <string name="new_gratitude_no_identity">Füge zuerst eine Identität hinzu</string>

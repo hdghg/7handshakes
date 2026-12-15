@@ -46,7 +46,7 @@ lint = "31.7.3"
 # @keep
 minSdk = "24"
 okhttp = "4.10.0"
-playServicesCodeScanner = "16.1.0"
+zxingAndroidEmbedded = "4.3.0"
 protobuf = "3.21.12"
 protobufPlugin = "0.9.4"
 retrofit = "2.9.0"
@@ -123,7 +123,7 @@ coil-kt-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "
 coil-kt-svg = { group = "io.coil-kt", name = "coil-svg", version.ref = "coil" }
 google-truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 hamcrest = { group = "org.hamcrest", name = "hamcrest-all", version.ref = "hamcrest" }
-play-services-code-scanner = { group = "com.google.android.gms", name = "play-services-code-scanner", version.ref = "playServicesCodeScanner" }
+zxing-android-embedded = { group = "com.journeyapps", name = "zxing-android-embedded", version.ref = "zxingAndroidEmbedded" }
 koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin" }
 koin-android = { group = "io.insert-koin", name = "koin-android" }
 koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel" }

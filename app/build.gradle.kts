@@ -14,7 +14,7 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "io.github.hdghg.sevenhandshakes.main"
+        applicationId = "io.github.hdghg.sevenhandshakes"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
@@ -80,7 +80,7 @@ dependencies {
     implementation(libs.timber)
     implementation(libs.bouncycastle.bcprov)
     implementation(libs.snakeyaml)
-    implementation(libs.play.services.code.scanner)
+    implementation(libs.zxing.android.embedded)
     implementation(libs.zxing.core)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.test.espresso.idling.resources)
@@ -154,5 +154,4 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.idling.resources)
     androidTestImplementation(libs.androidx.test.espresso.idling.concurrent)
 //    androidTestImplementation(project(":shared-test"))
-
 }

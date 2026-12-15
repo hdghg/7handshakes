@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,7 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hdghg.sevenhandshakes.R
 import io.github.hdghg.sevenhandshakes.ui.FieldSourceButton
 import io.github.hdghg.sevenhandshakes.ui.NewContactTopAppBar
-import io.github.hdghg.sevenhandshakes.util.QrScanner
+import io.github.hdghg.sevenhandshakes.util.rememberQrScanner
 import kotlinx.coroutines.launch
 
 /** Adds a new contact, or edits an existing one when opened with a contact id. */
@@ -48,24 +47,22 @@ fun NewContactScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
+    val scanQr =
+        rememberQrScanner(
+            onSuccess = viewModel::qrScanned,
+            onFail = {
+                val message = resources.getString(R.string.qr_scan_no_camera)
+                scope.launch { snackbarHostState.showSnackbar(message) }
+            },
+        )
     NewContactContent(
         uiState = uiState,
         onBack = onBack,
         onSave = viewModel::complete,
         onPublicKeyChange = viewModel::updatePublicKey,
-        onScanQr = {
-            QrScanner.scanQr(
-                context = context,
-                onSuccess = viewModel::qrScanned,
-                onFail = { e ->
-                    val message = resources.getString(R.string.qr_scan_failed, e.message.orEmpty())
-                    scope.launch { snackbarHostState.showSnackbar(message) }
-                },
-            )
-        },
+        onScanQr = scanQr,
         onNameChange = viewModel::updateName,
         onEmailChange = viewModel::updateEmail,
         onFavoriteChange = viewModel::setFavorite,

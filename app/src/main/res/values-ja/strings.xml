@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">受取人</string>
     <string name="new_gratitude_scan_qr">QRをスキャン</string>
     <string name="new_gratitude_from_contacts">連絡先から</string>
-    <string name="qr_scan_failed">QRのスキャンに失敗しました：%1$s</string>
+    <string name="qr_scan_no_camera">QRコードをスキャンするにはカメラへのアクセスが必要です</string>
     <string name="new_gratitude_empty_receiver">受取人を入力してください</string>
     <string name="new_gratitude_cannot_create_contact">連絡先を作成できませんでした</string>
     <string name="new_gratitude_no_identity">先にIDを追加してください</string>

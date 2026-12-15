@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">Отримувач</string>
     <string name="new_gratitude_scan_qr">Сканувати QR</string>
     <string name="new_gratitude_from_contacts">З контактів</string>
-    <string name="qr_scan_failed">Не вдалося відсканувати QR: %1$s</string>
+    <string name="qr_scan_no_camera">Для сканування QR-коду потрібен доступ до камери</string>
     <string name="new_gratitude_empty_receiver">Вкажіть отримувача</string>
     <string name="new_gratitude_cannot_create_contact">Не вдалося створити контакт</string>
     <string name="new_gratitude_no_identity">Спочатку додайте профіль</string>

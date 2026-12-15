@@ -10,7 +10,7 @@
     <string name="new_gratitude_receiver">Mottagare</string>
     <string name="new_gratitude_scan_qr">Skanna QR</string>
     <string name="new_gratitude_from_contacts">Från kontakter</string>
-    <string name="qr_scan_failed">QR-skanningen misslyckades: %1$s</string>
+    <string name="qr_scan_no_camera">Kameraåtkomst behövs för att skanna en QR-kod</string>
     <string name="new_gratitude_empty_receiver">Mottagaren får inte vara tom</string>
     <string name="new_gratitude_cannot_create_contact">Kontakten kunde inte skapas</string>
     <string name="new_gratitude_no_identity">Lägg till en identitet först</string>
