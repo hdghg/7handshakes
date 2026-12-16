@@ -34,6 +34,7 @@ import io.github.hdghg.sevenhandshakes.ui.newgratitude.NewGratitudeScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewdetail.ReviewDetailScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewlink.ReviewLinkScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewrequest.ReviewRequestScreen
+import io.github.hdghg.sevenhandshakes.ui.sharecontact.ShareContactScreen
 import io.github.hdghg.sevenhandshakes.ui.AppBottomBar
 import io.github.hdghg.sevenhandshakes.ui.AppTab
 import io.github.hdghg.sevenhandshakes.ui.other.OtherScreen
@@ -88,8 +89,8 @@ fun AppMainNavGraph(
                         navActions.navigateToTab(AppTab.Other)
                         navActions.navigateToIdentities()
                     },
-                    // Asking for stars does nothing yet.
-                    askForStars = {},
+                    // Others scan the identity's contact to add it, then send it stars.
+                    askForStars = { navActions.navigateToShareContact() },
                     giveStars = { navActions.navigateToAddGratitude() },
                 )
             }
@@ -99,6 +100,17 @@ fun AppMainNavGraph(
                     openReview = { review -> navActions.navigateToReviewDetail(review.id) },
                     requestReview = { navActions.navigateToReviewRequest() },
                 )
+            }
+            composable(
+                MyAppDestinations.SHARE_CONTACT_ROUTE,
+                arguments = listOf(
+                    navArgument(MyAppDestinationsArgs.CONTACT_ID_ARG) {
+                        type = NavType.IntType
+                        defaultValue = NO_CONTACT_ID
+                    },
+                ),
+            ) {
+                ShareContactScreen(onBack = { navController.popBackStack() })
             }
             composable(MyAppDestinations.REVIEW_REQUEST_ROUTE) {
                 ReviewRequestScreen(onBack = { navController.popBackStack() })
@@ -135,6 +147,7 @@ fun AppMainNavGraph(
                 ContactDetailScreen(
                     onBack = { navController.popBackStack() },
                     onEdit = { contactId -> navActions.navigateToEditContact(contactId) },
+                    onShare = { contactId -> navActions.navigateToShareContact(contactId) },
                     onInspectConnection = { publicKey -> navActions.navigateToGraphInspection(publicKey) },
                     onDeleted = { navController.popBackStack() },
                 )

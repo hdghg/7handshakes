@@ -180,4 +180,8 @@
     <string name="home_give_stars">Yıldız ver</string>
     <string name="nav_stars">Yıldızlar</string>
     <string name="nav_gratitudes">Teşekkürler</string>
+    <string name="share_contact_hint_own">Sizi kişi olarak eklemeleri ve yıldızlarla teşekkür etmeleri için başkalarının bu kodu taramasına izin verin. Aşağıdaki ad ve e-postayı kontrol edebilirler.</string>
+    <string name="share_contact_hint">Bu kişiyi eklemek için kodu başka bir cihazda tarayın. Aşağıdaki ad ve e-postanın eşleştiğini kontrol edin.</string>
+    <string name="share_contact_other_ways">Diğer paylaşma yolları</string>
+    <string name="share_contact_cannot">Bu kişi paylaşılamaz: ortak anahtarı geçerli bir Ed25519 anahtarı değil ya da adı veya e-postası çok uzun.</string>
 </resources>

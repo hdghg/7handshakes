@@ -16,6 +16,7 @@ import io.github.hdghg.sevenhandshakes.ui.newgratitude.NewGratitudeViewModel
 import io.github.hdghg.sevenhandshakes.ui.reviewdetail.ReviewDetailViewModel
 import io.github.hdghg.sevenhandshakes.ui.reviewlink.ReviewLinkViewModel
 import io.github.hdghg.sevenhandshakes.ui.reviewrequest.ReviewRequestViewModel
+import io.github.hdghg.sevenhandshakes.ui.sharecontact.ShareContactViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -34,6 +35,7 @@ val viewModelModule = module {
     viewModelOf(::NewGratitudeViewModel)
     viewModelOf(::ReviewDetailViewModel)
     viewModelOf(::ReviewRequestViewModel)
+    viewModelOf(::ShareContactViewModel)
 
     // These take a named dispatcher, so their parameters are listed.
     viewModel {

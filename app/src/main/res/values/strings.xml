@@ -180,4 +180,8 @@
     <string name="home_give_stars">Give stars</string>
     <string name="nav_stars">Stars</string>
     <string name="nav_gratitudes">Gratitudes</string>
+    <string name="share_contact_hint_own">Let others scan this code to add you as a contact and thank you with stars. They can check the name and email below.</string>
+    <string name="share_contact_hint">Scan this code on another device to add this contact. Check that the name and email below match.</string>
+    <string name="share_contact_other_ways">More ways to share</string>
+    <string name="share_contact_cannot">This contact cannot be shared: its public key is not a valid Ed25519 key, or its name or email is too long.</string>
 </resources>

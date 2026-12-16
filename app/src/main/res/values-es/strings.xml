@@ -181,4 +181,8 @@
     <string name="home_give_stars">Dar estrellas</string>
     <string name="nav_stars">Estrellas</string>
     <string name="nav_gratitudes">Agradecimientos</string>
+    <string name="share_contact_hint_own">Deja que otros escaneen este código para añadirte como contacto y agradecerte con estrellas. Pueden comprobar el nombre y el correo de abajo.</string>
+    <string name="share_contact_hint">Escanea este código en otro dispositivo para añadir este contacto. Comprueba que el nombre y el correo de abajo coinciden.</string>
+    <string name="share_contact_other_ways">Más formas de compartir</string>
+    <string name="share_contact_cannot">Este contacto no se puede compartir: su clave pública no es una clave Ed25519 válida, o su nombre o correo es demasiado largo.</string>
 </resources>

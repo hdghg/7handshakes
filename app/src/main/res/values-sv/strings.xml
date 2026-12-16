@@ -180,4 +180,8 @@
     <string name="home_give_stars">Ge stjärnor</string>
     <string name="nav_stars">Stjärnor</string>
     <string name="nav_gratitudes">Tack</string>
+    <string name="share_contact_hint_own">Låt andra skanna koden för att lägga till dig som kontakt och tacka dig med stjärnor. De kan kontrollera namnet och e-postadressen nedan.</string>
+    <string name="share_contact_hint">Skanna koden på en annan enhet för att lägga till kontakten. Kontrollera att namnet och e-postadressen nedan stämmer.</string>
+    <string name="share_contact_other_ways">Fler sätt att dela</string>
+    <string name="share_contact_cannot">Kontakten kan inte delas: dess publika nyckel är inte en giltig Ed25519-nyckel, eller så är namnet eller e-postadressen för lång.</string>
 </resources>

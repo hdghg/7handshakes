@@ -97,7 +97,8 @@ fun ContactDetailTopAppBar(
     onBack: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
-    share: ShareActions? = null,
+    /** Opens the share screen; null when the contact cannot be shared. */
+    onShare: (() -> Unit)? = null,
 ) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.contact_details)) },
@@ -108,7 +109,11 @@ fun ContactDetailTopAppBar(
         },
         actions = {
             // Absent when the contact cannot be shared.
-            if (share != null) ShareMenuButton(stringResource(id = R.string.contact_share), share)
+            if (onShare != null) {
+                IconButton(onClick = onShare) {
+                    Icon(Icons.Filled.Share, stringResource(id = R.string.contact_share))
+                }
+            }
             IconButton(onClick = onEdit) {
                 Icon(Icons.Filled.Edit, stringResource(id = R.string.menu_edit_contact))
             }

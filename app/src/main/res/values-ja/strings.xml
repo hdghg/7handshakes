@@ -179,4 +179,8 @@
     <string name="home_give_stars">星を贈る</string>
     <string name="nav_stars">星</string>
     <string name="nav_gratitudes">感謝</string>
+    <string name="share_contact_hint_own">このコードを他の人にスキャンしてもらうと、あなたを連絡先に追加して星で感謝を伝えられます。下の名前とメールで確認できます。</string>
+    <string name="share_contact_hint">別の端末でこのコードをスキャンすると、この連絡先を追加できます。下の名前とメールが一致するか確認してください。</string>
+    <string name="share_contact_other_ways">その他の共有方法</string>
+    <string name="share_contact_cannot">この連絡先は共有できません。公開鍵が有効なEd25519鍵でないか、名前またはメールが長すぎます。</string>
 </resources>

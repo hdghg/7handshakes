@@ -8,24 +8,24 @@ import io.github.hdghg.sevenhandshakes.data.ContactRepository
 import io.github.hdghg.sevenhandshakes.data.DEFAULT_HANDSHAKE_DEPTH
 import io.github.hdghg.sevenhandshakes.data.DeleteContactResult
 import io.github.hdghg.sevenhandshakes.data.HandshakeDepthRepository
+import io.github.hdghg.sevenhandshakes.data.IdentityRepository
 import io.github.hdghg.sevenhandshakes.data.ReviewExchange
 import io.github.hdghg.sevenhandshakes.data.ReviewRepository
 import io.github.hdghg.sevenhandshakes.data.SelectedIdentityRepository
 import io.github.hdghg.sevenhandshakes.data.selectedIdentityOf
-import io.github.hdghg.sevenhandshakes.data.IdentityRepository
 import io.github.hdghg.sevenhandshakes.data.share.ContactLink
 import io.github.hdghg.sevenhandshakes.data.share.SharedContact
 import io.github.hdghg.sevenhandshakes.data.source.contact.ContactRecord
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -91,7 +91,12 @@ class ContactDetailViewModel
                 }
 
         val uiState: StateFlow<ContactDetailUiState> =
-            combine(contactInfo, isDeleted, handshakeRatings, handshakeDepth) { (contact, usedByIdentity), deleted, ratings, depth ->
+            combine(
+                contactInfo,
+                isDeleted,
+                handshakeRatings,
+                handshakeDepth,
+            ) { (contact, usedByIdentity), deleted, ratings, depth ->
                 ContactDetailUiState(
                     contact = contact,
                     shareLink = contact?.let {

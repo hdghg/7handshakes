@@ -180,4 +180,8 @@
     <string name="home_give_stars">Sterne vergeben</string>
     <string name="nav_stars">Sterne</string>
     <string name="nav_gratitudes">Danksagungen</string>
+    <string name="share_contact_hint_own">Lass andere diesen Code scannen, damit sie dich als Kontakt hinzufügen und dir mit Sternen danken können. Sie können Name und E-Mail unten prüfen.</string>
+    <string name="share_contact_hint">Scanne diesen Code auf einem anderen Gerät, um diesen Kontakt hinzuzufügen. Prüfe, ob Name und E-Mail unten stimmen.</string>
+    <string name="share_contact_other_ways">Weitere Möglichkeiten zum Teilen</string>
+    <string name="share_contact_cannot">Dieser Kontakt kann nicht geteilt werden: Sein öffentlicher Schlüssel ist kein gültiger Ed25519-Schlüssel, oder Name bzw. E-Mail ist zu lang.</string>
 </resources>

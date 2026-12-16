@@ -179,4 +179,8 @@
     <string name="home_give_stars">赠送星星</string>
     <string name="nav_stars">星星</string>
     <string name="nav_gratitudes">感谢</string>
+    <string name="share_contact_hint_own">让他人扫描此码，即可将您添加为联系人并用星星感谢您。他们可以核对下方的姓名和邮箱。</string>
+    <string name="share_contact_hint">在另一台设备上扫描此码即可添加该联系人。请核对下方的姓名和邮箱是否一致。</string>
+    <string name="share_contact_other_ways">更多分享方式</string>
+    <string name="share_contact_cannot">无法分享此联系人：其公钥不是有效的 Ed25519 密钥，或姓名、邮箱过长。</string>
 </resources>

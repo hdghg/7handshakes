@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -43,17 +42,14 @@ import io.github.hdghg.sevenhandshakes.ui.SummaryRating
 import io.github.hdghg.sevenhandshakes.data.source.contact.ContactRecord
 import io.github.hdghg.sevenhandshakes.ui.ContactDetailTopAppBar
 import io.github.hdghg.sevenhandshakes.ui.Field
-import io.github.hdghg.sevenhandshakes.ui.LinkQrDialog
-import io.github.hdghg.sevenhandshakes.ui.ShareActions
 import io.github.hdghg.sevenhandshakes.ui.contactLabel
-import io.github.hdghg.sevenhandshakes.ui.copyLinkAsRichText
-import io.github.hdghg.sevenhandshakes.ui.shareAsFile
-import io.github.hdghg.sevenhandshakes.ui.shareLinkAsText
 
 @Composable
 fun ContactDetailScreen(
     onBack: () -> Unit,
     onEdit: (contactId: Int) -> Unit,
+    /** Opens the screen that shares the contact with [contactId]. */
+    onShare: (contactId: Int) -> Unit,
     onInspectConnection: (publicKey: String) -> Unit,
     onDeleted: () -> Unit,
     modifier: Modifier = Modifier,
@@ -74,19 +70,6 @@ fun ContactDetailScreen(
             onDismiss = { showDeleteDialog = false },
         )
     }
-    val context = LocalContext.current
-    val shareLink = uiState.shareLink
-    // What a link sent as formatted text reads: the contact as it is shown everywhere.
-    val shareLabel = uiState.contact?.let { contactLabel(it) }.orEmpty()
-    var showQr by rememberSaveable { mutableStateOf(false) }
-    if (showQr && shareLink != null) {
-        LinkQrDialog(
-            title = stringResource(id = R.string.contact_details),
-            link = shareLink,
-            qrDescription = stringResource(id = R.string.contact_qr_description),
-            onDismiss = { showQr = false },
-        )
-    }
     ContactDetailContent(
         contact = uiState.contact,
         isLoading = uiState.isLoading,
@@ -95,14 +78,8 @@ fun ContactDetailScreen(
         onEdit = { uiState.contact?.let { onEdit(it.id) } },
         onInspectConnection = { uiState.contact?.let { onInspectConnection(it.publicKey) } },
         onDelete = { if (uiState.contact != null) showDeleteDialog = true },
-        share = shareLink?.let { link ->
-            ShareActions(
-                asQr = { showQr = true },
-                asLink = { shareLinkAsText(context, link) },
-                asRichText = { copyLinkAsRichText(context, link, shareLabel) },
-                asFile = ::shareAsFile,
-            )
-        },
+        // Only a contact that fits in a link can be shared.
+        onShare = uiState.contact?.takeIf { uiState.shareLink != null }?.let { contact -> { onShare(contact.id) } },
         onBack = onBack,
         modifier = modifier,
     )
@@ -117,7 +94,7 @@ private fun ContactDetailContent(
     onEdit: () -> Unit,
     onInspectConnection: () -> Unit,
     onDelete: () -> Unit,
-    share: ShareActions?,
+    onShare: (() -> Unit)?,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -129,7 +106,7 @@ private fun ContactDetailContent(
                 onBack = onBack,
                 onEdit = onEdit,
                 onDelete = onDelete,
-                share = share,
+                onShare = onShare,
             )
         },
     ) { paddingValues ->
@@ -258,7 +235,7 @@ fun ContactDetailScreenPreview() {
             onEdit = {},
             onInspectConnection = {},
             onDelete = {},
-            share = ShareActions(asQr = {}, asLink = {}, asRichText = {}, asFile = {}),
+            onShare = {},
             onBack = {},
         )
     }

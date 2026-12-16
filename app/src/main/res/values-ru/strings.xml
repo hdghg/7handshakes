@@ -182,4 +182,8 @@
     <string name="home_give_stars">Подарить звёзды</string>
     <string name="nav_stars">Звёзды</string>
     <string name="nav_gratitudes">Благодарности</string>
+    <string name="share_contact_hint_own">Дайте другим отсканировать этот код, чтобы добавить вас в контакты и поблагодарить звёздами. Они могут сверить имя и email ниже.</string>
+    <string name="share_contact_hint">Отсканируйте этот код на другом устройстве, чтобы добавить контакт. Проверьте, что имя и email ниже совпадают.</string>
+    <string name="share_contact_other_ways">Другие способы поделиться</string>
+    <string name="share_contact_cannot">Этим контактом нельзя поделиться: его открытый ключ не является действительным ключом Ed25519 или имя либо email слишком длинные.</string>
 </resources>

@@ -184,4 +184,8 @@
     <string name="home_give_stars">امنح نجومًا</string>
     <string name="nav_stars">النجوم</string>
     <string name="nav_gratitudes">الشكر</string>
+    <string name="share_contact_hint_own">دع الآخرين يمسحون هذا الرمز لإضافتك كجهة اتصال وشكرك بالنجوم. يمكنهم التحقق من الاسم والبريد الإلكتروني أدناه.</string>
+    <string name="share_contact_hint">امسح هذا الرمز على جهاز آخر لإضافة جهة الاتصال هذه. تحقق من تطابق الاسم والبريد الإلكتروني أدناه.</string>
+    <string name="share_contact_other_ways">طرق أخرى للمشاركة</string>
+    <string name="share_contact_cannot">لا يمكن مشاركة جهة الاتصال هذه: مفتاحها العام ليس مفتاح Ed25519 صالحًا، أو أن اسمها أو بريدها الإلكتروني طويل جدًا.</string>
 </resources>

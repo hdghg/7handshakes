@@ -20,6 +20,7 @@ import io.github.hdghg.sevenhandshakes.ui.AppTab
 private object MyScreens {
     const val HOME_SCREEN = "home"
     const val OTHER_SCREEN = "other"
+    const val SHARE_CONTACT_SCREEN = "shareContact"
     const val FEED_SCREEN = "feed"
     const val TASK_DETAIL_SCREEN = "task"
     const val ADD_EDIT_TASK_SCREEN = "addEditTask"
@@ -68,6 +69,9 @@ object MyAppDestinationsArgs {
 object MyAppDestinations {
     const val HOME_ROUTE = MyScreens.HOME_SCREEN
     const val OTHER_ROUTE = MyScreens.OTHER_SCREEN
+
+    /** Shares the contact with the optional [CONTACT_ID_ARG]; without it, the selected identity's own contact. */
+    const val SHARE_CONTACT_ROUTE = "${MyScreens.SHARE_CONTACT_SCREEN}?$CONTACT_ID_ARG={$CONTACT_ID_ARG}"
     const val FEED_ROUTE = MyScreens.FEED_SCREEN
     const val ADD_GRATITUDE_ROUTE = MyScreens.ADD_GRATITUDE_SCREEN
     const val CONTACTS_ROUTE = MyScreens.CONTACTS_SCREEN
@@ -199,6 +203,17 @@ class MyAppNavigationActions(private val navController: NavHostController) {
         navController.navigate(
             "$ADD_EDIT_TASK_SCREEN/$title".let {
                 if (taskId != null) "$it?$TASK_ID_ARG=$taskId" else it
+            },
+        )
+    }
+
+    /** Opens the share screen for the contact with [contactId], or for the selected identity when it is null. */
+    fun navigateToShareContact(contactId: Int? = null) {
+        navController.navigate(
+            if (contactId == null) {
+                MyScreens.SHARE_CONTACT_SCREEN
+            } else {
+                "${MyScreens.SHARE_CONTACT_SCREEN}?$CONTACT_ID_ARG=$contactId"
             },
         )
     }
