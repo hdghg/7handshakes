@@ -173,4 +173,12 @@
     <string name="new_contact_ignored">Ігнорується</string>
     <string name="new_contact_empty_public_key">Вкажіть відкритий ключ</string>
     <string name="new_contact_duplicate">Контакт із таким відкритим ключем уже існує</string>
+    <string name="home_title">Обмін зірками</string>
+    <string name="home_no_identity">У вас ще немає профілю. Додайте його, щоб дарувати й отримувати зірки.</string>
+    <string name="home_open_identities">Перейти до профілів</string>
+    <string name="home_more_received">отримано більше, ніж подаровано</string>
+    <string name="home_more_given">подаровано більше, ніж отримано</string>
+    <string name="home_thanks_generous">Дякуємо за вашу щедрість!</string>
+    <string name="home_ask_for_stars">Попросити зірки</string>
+    <string name="home_give_stars">Подарувати зірки</string>
 </resources>

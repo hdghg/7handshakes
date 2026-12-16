@@ -3,6 +3,7 @@ package io.github.hdghg.sevenhandshakes.data
 import io.github.hdghg.sevenhandshakes.data.source.contact.ContactDao
 import io.github.hdghg.sevenhandshakes.data.source.gratitude.ReviewDao
 import io.github.hdghg.sevenhandshakes.data.source.gratitude.ReviewRecord
+import io.github.hdghg.sevenhandshakes.data.source.gratitude.StarTotals
 import io.github.hdghg.sevenhandshakes.util.Ed25519Keys
 import io.github.hdghg.sevenhandshakes.util.UuidV7
 import kotlinx.coroutines.CoroutineDispatcher
@@ -32,6 +33,8 @@ class DefaultReviewRepository
             reviewDao.observeAll().onEach { Timber.d("Loaded %d reviews from DB", it.size) }
 
         override fun getReviewStream(id: Int): Flow<ReviewRecord?> = reviewDao.observeById(id)
+
+        override fun getStarTotalsStream(contactId: Int): Flow<StarTotals> = reviewDao.observeStarTotals(contactId)
 
         override fun getHandshakeRatingsStream(
             contactId: Int,

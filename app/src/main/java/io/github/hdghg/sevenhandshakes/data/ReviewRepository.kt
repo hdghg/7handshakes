@@ -1,6 +1,7 @@
 package io.github.hdghg.sevenhandshakes.data
 
 import io.github.hdghg.sevenhandshakes.data.source.gratitude.ReviewRecord
+import io.github.hdghg.sevenhandshakes.data.source.gratitude.StarTotals
 import kotlinx.coroutines.flow.Flow
 
 interface ReviewRepository {
@@ -8,6 +9,9 @@ interface ReviewRepository {
 
     /** Emits the review with this id in the review table, or null when there is none. */
     fun getReviewStream(id: Int): Flow<ReviewRecord?>
+
+    /** Emits the stars the contact [contactId] received and gave in all its reviews. */
+    fun getStarTotalsStream(contactId: Int): Flow<StarTotals>
 
     /**
      * Emits handshake ratings between [contactId] and the selected identity's contact [myContactId]:

@@ -7,6 +7,7 @@ import io.github.hdghg.sevenhandshakes.ui.contacts.ContactsViewModel
 import io.github.hdghg.sevenhandshakes.ui.export.ExportViewModel
 import io.github.hdghg.sevenhandshakes.ui.feed.FeedViewModel
 import io.github.hdghg.sevenhandshakes.ui.graphinspection.GraphInspectionViewModel
+import io.github.hdghg.sevenhandshakes.ui.home.HomeViewModel
 import io.github.hdghg.sevenhandshakes.ui.identities.IdentitiesViewModel
 import io.github.hdghg.sevenhandshakes.ui.importdata.ImportViewModel
 import io.github.hdghg.sevenhandshakes.ui.importselection.ImportSelectionViewModel
@@ -27,6 +28,7 @@ val viewModelModule = module {
     viewModelOf(::ContactLinkViewModel)
     viewModelOf(::ContactsViewModel)
     viewModelOf(::GraphInspectionViewModel)
+    viewModelOf(::HomeViewModel)
     viewModelOf(::IdentitiesViewModel)
     viewModelOf(::NewContactViewModel)
     viewModelOf(::NewGratitudeViewModel)

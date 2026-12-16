@@ -170,4 +170,12 @@
     <string name="new_contact_ignored">已忽略</string>
     <string name="new_contact_empty_public_key">公钥不能为空</string>
     <string name="new_contact_duplicate">已存在使用此公钥的联系人</string>
+    <string name="home_title">星星交换</string>
+    <string name="home_no_identity">您还没有身份。添加一个身份即可开始赠送和接收星星。</string>
+    <string name="home_open_identities">前往身份</string>
+    <string name="home_more_received">收到的比送出的多</string>
+    <string name="home_more_given">送出的比收到的多</string>
+    <string name="home_thanks_generous">感谢您的慷慨！</string>
+    <string name="home_ask_for_stars">索要星星</string>
+    <string name="home_give_stars">赠送星星</string>
 </resources>

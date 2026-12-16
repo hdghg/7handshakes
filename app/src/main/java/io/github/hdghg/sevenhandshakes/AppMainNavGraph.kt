@@ -24,6 +24,7 @@ import io.github.hdghg.sevenhandshakes.ui.contacts.ContactsScreen
 import io.github.hdghg.sevenhandshakes.ui.export.ExportScreen
 import io.github.hdghg.sevenhandshakes.ui.feed.FeedScreen
 import io.github.hdghg.sevenhandshakes.ui.graphinspection.GraphInspectionScreen
+import io.github.hdghg.sevenhandshakes.ui.home.HomeScreen
 import io.github.hdghg.sevenhandshakes.ui.identities.IdentitiesScreen
 import io.github.hdghg.sevenhandshakes.ui.importdata.ImportScreen
 import io.github.hdghg.sevenhandshakes.ui.importselection.ImportSelectionScreen
@@ -45,7 +46,7 @@ fun AppMainNavGraph(
     navController: NavHostController = rememberNavController(),
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
     drawerState: DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed),
-    startDestination: String = MyAppDestinations.FEED_ROUTE,
+    startDestination: String = MyAppDestinations.HOME_ROUTE,
     navActions: MyAppNavigationActions = remember(navController) {
         MyAppNavigationActions(navController)
     },
@@ -69,6 +70,15 @@ fun AppMainNavGraph(
             startDestination = startDestination,
             modifier = modifier,
         ) {
+            composable(MyAppDestinations.HOME_ROUTE) {
+                HomeScreen(
+                    openDrawer = { coroutineScope.launch { drawerState.open() } },
+                    openIdentities = { navActions.navigateToIdentities() },
+                    // Asking for stars does nothing yet.
+                    askForStars = {},
+                    giveStars = { navActions.navigateToAddGratitude() },
+                )
+            }
             composable(MyAppDestinations.FEED_ROUTE) {
                 FeedScreen(
                     openDrawer = { coroutineScope.launch { drawerState.open() } },

@@ -175,4 +175,12 @@
     <string name="new_contact_ignored">متجاهَلة</string>
     <string name="new_contact_empty_public_key">لا يمكن ترك المفتاح العام فارغًا</string>
     <string name="new_contact_duplicate">توجد بالفعل جهة اتصال بهذا المفتاح العام</string>
+    <string name="home_title">تبادل النجوم</string>
+    <string name="home_no_identity">ليس لديك هوية بعد. أضف هوية لتبدأ في منح النجوم وتلقيها.</string>
+    <string name="home_open_identities">الانتقال إلى الهويات</string>
+    <string name="home_more_received">تلقيت أكثر مما أعطيت</string>
+    <string name="home_more_given">أعطيت أكثر مما تلقيت</string>
+    <string name="home_thanks_generous">شكرًا على كرمك!</string>
+    <string name="home_ask_for_stars">اطلب نجومًا</string>
+    <string name="home_give_stars">امنح نجومًا</string>
 </resources>

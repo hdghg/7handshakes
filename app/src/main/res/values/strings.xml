@@ -171,4 +171,12 @@
     <string name="new_contact_ignored">Ignored</string>
     <string name="new_contact_empty_public_key">Public key cannot be empty</string>
     <string name="new_contact_duplicate">A contact with this public key already exists</string>
+    <string name="home_title">Star Exchange</string>
+    <string name="home_no_identity">You have no identity yet. Add one to start giving and receiving stars.</string>
+    <string name="home_open_identities">Go to identities</string>
+    <string name="home_more_received">more received than given</string>
+    <string name="home_more_given">more given than received</string>
+    <string name="home_thanks_generous">Thank you for being generous!</string>
+    <string name="home_ask_for_stars">Ask for stars</string>
+    <string name="home_give_stars">Give stars</string>
 </resources>

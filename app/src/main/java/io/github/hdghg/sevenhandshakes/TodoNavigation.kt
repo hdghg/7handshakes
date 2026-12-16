@@ -17,6 +17,7 @@ import io.github.hdghg.sevenhandshakes.MyScreens.TASK_DETAIL_SCREEN
  * Screens used in [MyAppDestinations]
  */
 private object MyScreens {
+    const val HOME_SCREEN = "home"
     const val FEED_SCREEN = "feed"
     const val TASK_DETAIL_SCREEN = "task"
     const val ADD_EDIT_TASK_SCREEN = "addEditTask"
@@ -63,6 +64,7 @@ object MyAppDestinationsArgs {
  * Destinations used in the [MainActivity]
  */
 object MyAppDestinations {
+    const val HOME_ROUTE = MyScreens.HOME_SCREEN
     const val FEED_ROUTE = MyScreens.FEED_SCREEN
     const val ADD_GRATITUDE_ROUTE = MyScreens.ADD_GRATITUDE_SCREEN
     const val CONTACTS_ROUTE = MyScreens.CONTACTS_SCREEN
@@ -88,6 +90,16 @@ object MyAppDestinations {
  * Models the navigation actions in the app.
  */
 class MyAppNavigationActions(private val navController: NavHostController) {
+    fun navigateToHome() {
+        navController.navigate(MyAppDestinations.HOME_ROUTE) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     fun navigateToContacts() {
         navController.navigate(MyAppDestinations.CONTACTS_ROUTE) {
             // Pop up to the start destination of the graph to
@@ -201,7 +213,6 @@ class MyAppNavigationActions(private val navController: NavHostController) {
     fun navigateToFeed(fromDrawer: Boolean) {
         navController.navigate(MyAppDestinations.FEED_ROUTE) {
             popUpTo(navController.graph.findStartDestination().id) {
-                inclusive = !fromDrawer
                 saveState = fromDrawer
             }
             launchSingleTop = true

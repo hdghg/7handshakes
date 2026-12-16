@@ -171,4 +171,12 @@
     <string name="new_contact_ignored">Yok sayıldı</string>
     <string name="new_contact_empty_public_key">Açık anahtar boş olamaz</string>
     <string name="new_contact_duplicate">Bu açık anahtara sahip bir kişi zaten var</string>
+    <string name="home_title">Yıldız takası</string>
+    <string name="home_no_identity">Henüz bir kimliğiniz yok. Yıldız verip almaya başlamak için bir kimlik ekleyin.</string>
+    <string name="home_open_identities">Kimliklere git</string>
+    <string name="home_more_received">verdiğinizden fazla aldınız</string>
+    <string name="home_more_given">aldığınızdan fazla verdiniz</string>
+    <string name="home_thanks_generous">Cömertliğiniz için teşekkürler!</string>
+    <string name="home_ask_for_stars">Yıldız iste</string>
+    <string name="home_give_stars">Yıldız ver</string>
 </resources>

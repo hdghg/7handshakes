@@ -171,4 +171,12 @@
     <string name="new_contact_ignored">Ignorerad</string>
     <string name="new_contact_empty_public_key">Den publika nyckeln får inte vara tom</string>
     <string name="new_contact_duplicate">Det finns redan en kontakt med den här publika nyckeln</string>
+    <string name="home_title">Stjärnbyte</string>
+    <string name="home_no_identity">Du har ingen identitet än. Lägg till en för att börja ge och få stjärnor.</string>
+    <string name="home_open_identities">Gå till identiteter</string>
+    <string name="home_more_received">fler fått än gett</string>
+    <string name="home_more_given">fler gett än fått</string>
+    <string name="home_thanks_generous">Tack för din generositet!</string>
+    <string name="home_ask_for_stars">Be om stjärnor</string>
+    <string name="home_give_stars">Ge stjärnor</string>
 </resources>

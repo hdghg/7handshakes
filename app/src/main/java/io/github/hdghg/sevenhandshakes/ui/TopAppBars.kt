@@ -42,6 +42,19 @@ import io.github.hdghg.sevenhandshakes.MainTheme
 import io.github.hdghg.sevenhandshakes.R
 
 @Composable
+fun HomeTopAppBar(openDrawer: () -> Unit) {
+    TopAppBar(
+        title = { Text(text = stringResource(id = R.string.home_title)) },
+        navigationIcon = {
+            IconButton(onClick = openDrawer) {
+                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
+            }
+        },
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
 fun FeedTopAppBar(
     openDrawer: () -> Unit,
     showAll: Boolean,

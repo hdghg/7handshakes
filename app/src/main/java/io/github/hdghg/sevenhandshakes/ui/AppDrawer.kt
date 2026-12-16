@@ -55,6 +55,7 @@ fun AppModalDrawer(
         drawerContent = {
             AppDrawer(
                 currentRoute = currentRoute,
+                navigateToHome = { navigationActions.navigateToHome() },
                 navigateToExample = { navigationActions.navigateToFeed(fromDrawer = true) },
                 navigateToContacts = { navigationActions.navigateToContacts() },
                 navigateToIdentities = { navigationActions.navigateToIdentities() },
@@ -72,6 +73,7 @@ fun AppModalDrawer(
 @Composable
 private fun AppDrawer(
     currentRoute: String,
+    navigateToHome: () -> Unit,
     navigateToExample: () -> Unit,
     navigateToContacts: () -> Unit,
     navigateToIdentities: () -> Unit,
@@ -84,6 +86,14 @@ private fun AppDrawer(
     Surface(color = MaterialTheme.colorScheme.background) {
         Column(modifier = modifier.fillMaxSize()) {
             DrawerHeader()
+            DrawerButton(
+                label = stringResource(id = R.string.home_title),
+                isSelected = currentRoute == MyAppDestinations.HOME_ROUTE,
+                action = {
+                    navigateToHome()
+                    closeDrawer()
+                },
+            )
             DrawerButton(
                 label = stringResource(id = R.string.feed_title),
                 isSelected = currentRoute == MyAppDestinations.FEED_ROUTE,
@@ -100,15 +110,8 @@ private fun AppDrawer(
                     closeDrawer()
                 },
             )
-            DrawerButton(
-                label = stringResource(id = R.string.identities_title),
-                isSelected = currentRoute == MyAppDestinations.IDENTITIES_ROUTE,
-                action = {
-                    navigateToIdentities()
-                    closeDrawer()
-                },
-            )
             val otherRoutes = setOf(
+                MyAppDestinations.IDENTITIES_ROUTE,
                 MyAppDestinations.EXPORT_ROUTE,
                 MyAppDestinations.IMPORT_ROUTE,
                 MyAppDestinations.GRAPH_INSPECTION_ROUTE,
@@ -122,6 +125,14 @@ private fun AppDrawer(
             )
             AnimatedVisibility(visible = otherExpanded) {
                 Column(modifier = Modifier.padding(start = dimensionResource(id = R.dimen.horizontal_margin))) {
+                    DrawerButton(
+                        label = stringResource(id = R.string.identities_title),
+                        isSelected = currentRoute == MyAppDestinations.IDENTITIES_ROUTE,
+                        action = {
+                            navigateToIdentities()
+                            closeDrawer()
+                        },
+                    )
                     DrawerButton(
                         label = stringResource(id = R.string.graph_inspection_title),
                         isSelected = currentRoute == MyAppDestinations.GRAPH_INSPECTION_ROUTE,

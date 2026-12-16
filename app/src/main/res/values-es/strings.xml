@@ -172,4 +172,12 @@
     <string name="new_contact_ignored">Ignorado</string>
     <string name="new_contact_empty_public_key">La clave pública no puede estar vacía</string>
     <string name="new_contact_duplicate">Ya existe un contacto con esta clave pública</string>
+    <string name="home_title">Intercambio de estrellas</string>
+    <string name="home_no_identity">Aún no tienes ninguna identidad. Añade una para empezar a dar y recibir estrellas.</string>
+    <string name="home_open_identities">Ir a identidades</string>
+    <string name="home_more_received">más recibidas que dadas</string>
+    <string name="home_more_given">más dadas que recibidas</string>
+    <string name="home_thanks_generous">¡Gracias por tu generosidad!</string>
+    <string name="home_ask_for_stars">Pedir estrellas</string>
+    <string name="home_give_stars">Dar estrellas</string>
 </resources>

@@ -27,6 +27,18 @@ interface ReviewDao {
     )
     fun observeEdgeCounts(): Flow<List<EdgeCount>>
 
+    /**
+     * Stars [contactId] received in the reviews written to it and gave in the reviews it wrote.
+     * Each review counts for its stored gratitude value.
+     */
+    @Query(
+        "SELECT " +
+            "COALESCE(SUM(CASE WHEN targetContactId = :contactId THEN gratitude ELSE 0 END), 0) AS received, " +
+            "COALESCE(SUM(CASE WHEN sourceContactId = :contactId THEN gratitude ELSE 0 END), 0) AS given " +
+            "FROM review WHERE targetContactId = :contactId OR sourceContactId = :contactId",
+    )
+    fun observeStarTotals(contactId: Int): Flow<StarTotals>
+
     @Upsert
     suspend fun upsert(record: ReviewRecord)
 

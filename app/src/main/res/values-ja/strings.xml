@@ -170,4 +170,12 @@
     <string name="new_contact_ignored">無視</string>
     <string name="new_contact_empty_public_key">公開鍵を入力してください</string>
     <string name="new_contact_duplicate">この公開鍵の連絡先はすでに存在します</string>
+    <string name="home_title">星の交換</string>
+    <string name="home_no_identity">まだIDがありません。星を贈ったり受け取ったりするには、IDを追加してください。</string>
+    <string name="home_open_identities">IDへ移動</string>
+    <string name="home_more_received">贈った数より多く受け取りました</string>
+    <string name="home_more_given">受け取った数より多く贈りました</string>
+    <string name="home_thanks_generous">惜しみなく贈ってくれてありがとう！</string>
+    <string name="home_ask_for_stars">星をお願いする</string>
+    <string name="home_give_stars">星を贈る</string>
 </resources>

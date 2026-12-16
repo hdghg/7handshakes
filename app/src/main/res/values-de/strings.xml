@@ -171,4 +171,12 @@
     <string name="new_contact_ignored">Ignoriert</string>
     <string name="new_contact_empty_public_key">Der öffentliche Schlüssel darf nicht leer sein</string>
     <string name="new_contact_duplicate">Ein Kontakt mit diesem öffentlichen Schlüssel existiert bereits</string>
+    <string name="home_title">Sternetausch</string>
+    <string name="home_no_identity">Du hast noch keine Identität. Füge eine hinzu, um Sterne zu vergeben und zu erhalten.</string>
+    <string name="home_open_identities">Zu den Identitäten</string>
+    <string name="home_more_received">mehr erhalten als vergeben</string>
+    <string name="home_more_given">mehr vergeben als erhalten</string>
+    <string name="home_thanks_generous">Danke für deine Großzügigkeit!</string>
+    <string name="home_ask_for_stars">Um Sterne bitten</string>
+    <string name="home_give_stars">Sterne vergeben</string>
 </resources>
