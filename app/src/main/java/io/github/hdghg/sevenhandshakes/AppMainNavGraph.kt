@@ -1,14 +1,14 @@
 package io.github.hdghg.sevenhandshakes
 
 import android.net.Uri
-import androidx.compose.material3.DrawerState
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.rememberDrawerState
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -34,18 +34,16 @@ import io.github.hdghg.sevenhandshakes.ui.newgratitude.NewGratitudeScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewdetail.ReviewDetailScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewlink.ReviewLinkScreen
 import io.github.hdghg.sevenhandshakes.ui.reviewrequest.ReviewRequestScreen
-import io.github.hdghg.sevenhandshakes.ui.AppModalDrawer
+import io.github.hdghg.sevenhandshakes.ui.AppBottomBar
+import io.github.hdghg.sevenhandshakes.ui.AppTab
+import io.github.hdghg.sevenhandshakes.ui.other.OtherScreen
 import io.github.hdghg.sevenhandshakes.ui.addeditidentity.AddEditIdentityScreen
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Composable
 fun AppMainNavGraph(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    coroutineScope: CoroutineScope = rememberCoroutineScope(),
-    drawerState: DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed),
     startDestination: String = MyAppDestinations.HOME_ROUTE,
     navActions: MyAppNavigationActions = remember(navController) {
         MyAppNavigationActions(navController)
@@ -63,17 +61,33 @@ fun AppMainNavGraph(
     val currentRoute = currentNavBackStackEntry?.destination?.route ?: startDestination
     LaunchedEffect(currentRoute) { Timber.d("Screen: %s", currentRoute) }
 
-    // One drawer for the whole app, so its close animation survives the screen change it started.
-    AppModalDrawer(drawerState, currentRoute, navActions, coroutineScope) {
+    // The bar shows only on the tab screens; the screens opened from them take the whole height.
+    val currentTab = AppTab.ofRoute(currentRoute)
+    Scaffold(
+        modifier = modifier,
+        // Each screen has its own Scaffold that handles the system bars.
+        contentWindowInsets = WindowInsets(0),
+        bottomBar = {
+            if (currentTab != null) {
+                AppBottomBar(selected = currentTab, onSelect = navActions::navigateToTab)
+            }
+        },
+    ) { paddingValues ->
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = modifier,
+            // The bar already covers the navigation bar, so the screens must not leave room for it again.
+            modifier = Modifier
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
         ) {
             composable(MyAppDestinations.HOME_ROUTE) {
                 HomeScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
-                    openIdentities = { navActions.navigateToIdentities() },
+                    // Identities sit under Other, so they open in that tab.
+                    openIdentities = {
+                        navActions.navigateToTab(AppTab.Other)
+                        navActions.navigateToIdentities()
+                    },
                     // Asking for stars does nothing yet.
                     askForStars = {},
                     giveStars = { navActions.navigateToAddGratitude() },
@@ -81,7 +95,6 @@ fun AppMainNavGraph(
             }
             composable(MyAppDestinations.FEED_ROUTE) {
                 FeedScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
                     newGratitude = { navActions.navigateToAddGratitude() },
                     openReview = { review -> navActions.navigateToReviewDetail(review.id) },
                     requestReview = { navActions.navigateToReviewRequest() },
@@ -111,7 +124,6 @@ fun AppMainNavGraph(
             }
             composable(MyAppDestinations.CONTACTS_ROUTE) {
                 ContactsScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
                     newContact = { navActions.navigateToAddContact() },
                     openContact = { contact -> navActions.navigateToContactDetail(contact.id) },
                 )
@@ -138,20 +150,27 @@ fun AppMainNavGraph(
             }
             composable(MyAppDestinations.IDENTITIES_ROUTE) {
                 IdentitiesScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
+                    onBack = { navController.popBackStack() },
                     addIdentity = { navActions.navigateToAddEditIdentity() },
-                    // Identities is a drawer destination, so the feed is reached as from the drawer.
-                    openFeed = { navActions.navigateToFeed(fromDrawer = true) },
+                    openHome = { navActions.navigateToHome() },
+                )
+            }
+            composable(MyAppDestinations.OTHER_ROUTE) {
+                OtherScreen(
+                    openIdentities = { navActions.navigateToIdentities() },
+                    openGraphInspection = { navActions.navigateToGraphInspection() },
+                    openExport = { navActions.navigateToExport() },
+                    openImport = { navActions.navigateToImport() },
                 )
             }
             composable(MyAppDestinations.EXPORT_ROUTE) {
                 ExportScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
+                    onBack = { navController.popBackStack() },
                 )
             }
             composable(MyAppDestinations.IMPORT_ROUTE) {
                 ImportScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
+                    onBack = { navController.popBackStack() },
                     openImportSelection = { fileUri -> navActions.navigateToImportSelection(fileUri) },
                 )
             }
@@ -164,17 +183,9 @@ fun AppMainNavGraph(
                         defaultValue = null
                     },
                 ),
-            ) { backStackEntry ->
-                // Opened from a contact it sits on top of that screen and goes back to it; from the drawer it is top level.
-                val fromContact = backStackEntry.arguments?.getString(MyAppDestinationsArgs.END_KEY_ARG) != null
-                GraphInspectionScreen(
-                    openDrawer = { coroutineScope.launch { drawerState.open() } },
-                    onBack = if (fromContact) {
-                        { navController.popBackStack() }
-                    } else {
-                        null
-                    },
-                )
+            ) {
+                // Opened from a contact or from Other, it goes back to that screen.
+                GraphInspectionScreen(onBack = { navController.popBackStack() })
             }
             composable(
                 MyAppDestinations.IMPORT_SELECTION_ROUTE,
@@ -206,7 +217,7 @@ fun AppMainNavGraph(
                 NewGratitudeScreen(
                     onBack = { navController.popBackStack() },
                     onComplete = {
-                        navActions.navigateToFeed(fromDrawer = false)
+                        navActions.navigateToHome()
                     },
                 )
             }

@@ -29,7 +29,7 @@ import io.github.hdghg.sevenhandshakes.ui.ImportTopAppBar
 /** Lets the user pick a file to import. A file the app can import opens the next screen. */
 @Composable
 fun ImportScreen(
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     openImportSelection: (Uri) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ImportViewModel = koinViewModel(),
@@ -50,7 +50,7 @@ fun ImportScreen(
         }
     }
     ImportContent(
-        openDrawer = openDrawer,
+        onBack = onBack,
         // Android has no dependable MIME type for YAML, so any file can be picked.
         import = { pickFile.launch(arrayOf("*/*")) },
         modifier = modifier,
@@ -60,7 +60,7 @@ fun ImportScreen(
 
 @Composable
 private fun ImportContent(
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     import: () -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -68,7 +68,7 @@ private fun ImportContent(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { ImportTopAppBar(openDrawer) },
+        topBar = { ImportTopAppBar(onBack) },
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -87,6 +87,6 @@ private fun ImportContent(
 @Composable
 private fun ImportScreenPreview() {
     Surface {
-        ImportContent(openDrawer = {}, import = {})
+        ImportContent(onBack = {}, import = {})
     }
 }

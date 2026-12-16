@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7つの握手</string>
-    <string name="open_drawer">メニューを開く</string>
     <string name="menu_back">戻る</string>
     <string name="menu_complete_gratitude">完了</string>
     <string name="feed_title">自分の感謝</string>
@@ -107,7 +106,7 @@
     <string name="export_all">すべてエクスポート</string>
     <string name="export_failed">データをエクスポートできませんでした。</string>
     <string name="import_title">インポート</string>
-    <string name="drawer_other">その他</string>
+    <string name="nav_other">その他</string>
     <string name="graph_inspection_title">つながりインスペクター</string>
     <string name="graph_inspection_middle">中央</string>
     <string name="graph_inspection_ends">両端</string>
@@ -178,4 +177,6 @@
     <string name="home_thanks_generous">惜しみなく贈ってくれてありがとう！</string>
     <string name="home_ask_for_stars">星をお願いする</string>
     <string name="home_give_stars">星を贈る</string>
+    <string name="nav_stars">星</string>
+    <string name="nav_gratitudes">感謝</string>
 </resources>

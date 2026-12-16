@@ -50,7 +50,6 @@ import java.util.Date
 
 @Composable
 fun FeedScreen(
-    openDrawer: () -> Unit,
     newGratitude: () -> Unit,
     openReview: (Review) -> Unit,
     requestReview: () -> Unit,
@@ -63,7 +62,6 @@ fun FeedScreen(
         reviews = uiState.items,
         showAll = uiState.showAll,
         onShowAllChange = viewModel::setShowAll,
-        openDrawer = openDrawer,
         newGratitude = newGratitude,
         openReview = openReview,
         requestReview = requestReview,
@@ -113,7 +111,6 @@ private fun FeedContent(
     reviews: List<Review>,
     showAll: Boolean,
     onShowAllChange: (Boolean) -> Unit,
-    openDrawer: () -> Unit,
     newGratitude: () -> Unit,
     openReview: (Review) -> Unit,
     requestReview: () -> Unit,
@@ -123,7 +120,7 @@ private fun FeedContent(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { FeedTopAppBar(openDrawer, showAll, onShowAllChange, requestReview) },
+        topBar = { FeedTopAppBar(showAll, onShowAllChange, requestReview) },
         floatingActionButton = {
             SmallFloatingActionButton(onClick = { newGratitude() }) {
                 Icon(Icons.Filled.Add, stringResource(id = R.string.new_gratitude))
@@ -233,7 +230,6 @@ fun FeedScreenPreview() {
                 ),
             showAll = false,
             onShowAllChange = {},
-            openDrawer = {},
             newGratitude = {},
             openReview = {},
             requestReview = {},

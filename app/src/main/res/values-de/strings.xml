@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 Händedrücke</string>
-    <string name="open_drawer">Menü öffnen</string>
     <string name="menu_back">Zurück</string>
     <string name="menu_complete_gratitude">Fertig</string>
     <string name="feed_title">Meine Danksagungen</string>
@@ -108,7 +107,7 @@
     <string name="export_all">Alle exportieren</string>
     <string name="export_failed">Die Daten konnten nicht exportiert werden.</string>
     <string name="import_title">Import</string>
-    <string name="drawer_other">Sonstiges</string>
+    <string name="nav_other">Sonstiges</string>
     <string name="graph_inspection_title">Verbindungsprüfer</string>
     <string name="graph_inspection_middle">In der Mitte</string>
     <string name="graph_inspection_ends">An den Enden</string>
@@ -179,4 +178,6 @@
     <string name="home_thanks_generous">Danke für deine Großzügigkeit!</string>
     <string name="home_ask_for_stars">Um Sterne bitten</string>
     <string name="home_give_stars">Sterne vergeben</string>
+    <string name="nav_stars">Sterne</string>
+    <string name="nav_gratitudes">Danksagungen</string>
 </resources>

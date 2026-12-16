@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">七次握手</string>
-    <string name="open_drawer">打开菜单</string>
     <string name="menu_back">返回</string>
     <string name="menu_complete_gratitude">完成</string>
     <string name="feed_title">我的感谢</string>
@@ -107,7 +106,7 @@
     <string name="export_all">导出全部</string>
     <string name="export_failed">无法导出数据。</string>
     <string name="import_title">导入</string>
-    <string name="drawer_other">其他</string>
+    <string name="nav_other">其他</string>
     <string name="graph_inspection_title">连接检查器</string>
     <string name="graph_inspection_middle">中间</string>
     <string name="graph_inspection_ends">两端</string>
@@ -178,4 +177,6 @@
     <string name="home_thanks_generous">感谢您的慷慨！</string>
     <string name="home_ask_for_stars">索要星星</string>
     <string name="home_give_stars">赠送星星</string>
+    <string name="nav_stars">星星</string>
+    <string name="nav_gratitudes">感谢</string>
 </resources>

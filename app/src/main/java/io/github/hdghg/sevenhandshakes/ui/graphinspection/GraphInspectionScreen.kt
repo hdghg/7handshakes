@@ -60,16 +60,13 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun GraphInspectionScreen(
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    /** When set, the top bar shows a back arrow calling it in place of the drawer button. */
-    onBack: (() -> Unit)? = null,
     viewModel: GraphInspectionViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     GraphInspectionContent(
         uiState = uiState,
-        openDrawer = openDrawer,
         onBack = onBack,
         onMiddleKeyChange = viewModel::updateMiddleKey,
         onEndKeyChange = viewModel::updateEndKey,
@@ -81,8 +78,7 @@ fun GraphInspectionScreen(
 @Composable
 private fun GraphInspectionContent(
     uiState: GraphInspectionUiState,
-    openDrawer: () -> Unit,
-    onBack: (() -> Unit)?,
+    onBack: () -> Unit,
     onMiddleKeyChange: (String) -> Unit,
     onEndKeyChange: (String) -> Unit,
     onHandshakeDepthChange: (Int) -> Unit,
@@ -91,7 +87,7 @@ private fun GraphInspectionContent(
     val margin = dimensionResource(id = R.dimen.horizontal_margin)
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { GraphInspectionTopAppBar(openDrawer = openDrawer, onBack = onBack) },
+        topBar = { GraphInspectionTopAppBar(onBack = onBack) },
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -352,8 +348,7 @@ private fun GraphInspectionScreenPreview() {
                 handshakeDepth = 3,
                 myContactId = 9,
             ),
-            openDrawer = {},
-            onBack = null,
+            onBack = {},
             onMiddleKeyChange = {},
             onEndKeyChange = {},
             onHandshakeDepthChange = {},

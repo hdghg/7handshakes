@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.RateReview
@@ -42,32 +41,29 @@ import io.github.hdghg.sevenhandshakes.MainTheme
 import io.github.hdghg.sevenhandshakes.R
 
 @Composable
-fun HomeTopAppBar(openDrawer: () -> Unit) {
+fun HomeTopAppBar() {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.home_title)) },
-        navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
-            }
-        },
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+fun OtherTopAppBar() {
+    TopAppBar(
+        title = { Text(text = stringResource(id = R.string.nav_other)) },
         modifier = Modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 fun FeedTopAppBar(
-    openDrawer: () -> Unit,
     showAll: Boolean,
     onShowAllChange: (Boolean) -> Unit,
     requestReview: () -> Unit,
 ) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.feed_title)) },
-        navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
-            }
-        },
         actions = {
             IconToggleButton(checked = showAll, onCheckedChange = onShowAllChange) {
                 Icon(Icons.Filled.Public, stringResource(id = R.string.feed_show_all))
@@ -81,14 +77,9 @@ fun FeedTopAppBar(
 }
 
 @Composable
-fun ContactsTopAppBar(openDrawer: () -> Unit, showUnknown: Boolean, onShowUnknownChange: (Boolean) -> Unit) {
+fun ContactsTopAppBar(showUnknown: Boolean, onShowUnknownChange: (Boolean) -> Unit) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.contacts_title)) },
-        navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
-            }
-        },
         actions = {
             IconToggleButton(checked = showUnknown, onCheckedChange = onShowUnknownChange) {
                 Icon(
@@ -205,12 +196,12 @@ fun BackTopAppBar(title: String, onBack: () -> Unit) {
 }
 
 @Composable
-fun IdentitiesTopAppBar(openDrawer: () -> Unit) {
+fun IdentitiesTopAppBar(onBack: () -> Unit) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.identities_title)) },
         navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(id = R.string.menu_back))
             }
         },
         modifier = Modifier.fillMaxWidth(),
@@ -218,12 +209,12 @@ fun IdentitiesTopAppBar(openDrawer: () -> Unit) {
 }
 
 @Composable
-fun ExportTopAppBar(openDrawer: () -> Unit) {
+fun ExportTopAppBar(onBack: () -> Unit) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.export_title)) },
         navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(id = R.string.menu_back))
             }
         },
         modifier = Modifier.fillMaxWidth(),
@@ -231,12 +222,12 @@ fun ExportTopAppBar(openDrawer: () -> Unit) {
 }
 
 @Composable
-fun ImportTopAppBar(openDrawer: () -> Unit) {
+fun ImportTopAppBar(onBack: () -> Unit) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.import_title)) },
         navigationIcon = {
-            IconButton(onClick = openDrawer) {
-                Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(id = R.string.menu_back))
             }
         },
         modifier = Modifier.fillMaxWidth(),
@@ -244,18 +235,12 @@ fun ImportTopAppBar(openDrawer: () -> Unit) {
 }
 
 @Composable
-fun GraphInspectionTopAppBar(openDrawer: () -> Unit, onBack: (() -> Unit)? = null) {
+fun GraphInspectionTopAppBar(onBack: () -> Unit) {
     TopAppBar(
         title = { Text(text = stringResource(id = R.string.graph_inspection_title)) },
         navigationIcon = {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(id = R.string.menu_back))
-                }
-            } else {
-                IconButton(onClick = openDrawer) {
-                    Icon(Icons.Filled.Menu, stringResource(id = R.string.open_drawer))
-                }
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(id = R.string.menu_back))
             }
         },
         modifier = Modifier.fillMaxWidth(),
@@ -334,7 +319,7 @@ fun NewGratitudeTopAppBar(onBack: () -> Unit, onComplete: () -> Unit) {
 private fun FeedTopAppBarPreview() {
     MainTheme {
         Surface {
-            FeedTopAppBar(openDrawer = {}, showAll = false, onShowAllChange = {}, requestReview = {})
+            FeedTopAppBar(showAll = false, onShowAllChange = {}, requestReview = {})
         }
     }
 }

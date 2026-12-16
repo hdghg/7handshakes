@@ -49,10 +49,10 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun IdentitiesScreen(
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     addIdentity: () -> Unit,
-    /** Called after another identity is selected, to show the feed of the new identity. */
-    openFeed: () -> Unit,
+    /** Called after another identity is selected, to show the stars of the new identity. */
+    openHome: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: IdentitiesViewModel = koinViewModel(),
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -69,9 +69,9 @@ fun IdentitiesScreen(
         selected = uiState.selected,
         others = uiState.others,
         isLoading = uiState.isLoading,
-        openDrawer = openDrawer,
+        onBack = onBack,
         addIdentity = addIdentity,
-        selectIdentity = { id -> viewModel.selectIdentity(id, onSelected = openFeed) },
+        selectIdentity = { id -> viewModel.selectIdentity(id, onSelected = openHome) },
         sharePrivateKey = { identity ->
             DeviceUnlock.confirm(
                 context = context,
@@ -99,7 +99,7 @@ private fun IdentitiesContent(
     selected: IdentityWithContact?,
     others: List<IdentityWithContact>,
     isLoading: Boolean,
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     addIdentity: () -> Unit,
     selectIdentity: (Int) -> Unit,
     sharePrivateKey: (IdentityWithContact) -> Unit,
@@ -109,7 +109,7 @@ private fun IdentitiesContent(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { IdentitiesTopAppBar(openDrawer) },
+        topBar = { IdentitiesTopAppBar(onBack) },
         floatingActionButton = {
             SmallFloatingActionButton(onClick = addIdentity) {
                 Icon(Icons.Filled.Add, stringResource(id = R.string.add_identity))
@@ -226,7 +226,7 @@ fun IdentitiesScreenPreview() {
                 ),
             ),
             isLoading = false,
-            openDrawer = {},
+            onBack = {},
             addIdentity = {},
             selectIdentity = {},
             sharePrivateKey = {},

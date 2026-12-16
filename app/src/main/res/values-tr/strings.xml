@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 tokalaşma</string>
-    <string name="open_drawer">Menüyü aç</string>
     <string name="menu_back">Geri</string>
     <string name="menu_complete_gratitude">Tamamla</string>
     <string name="feed_title">Teşekkürlerim</string>
@@ -108,7 +107,7 @@
     <string name="export_all">Tümünü dışa aktar</string>
     <string name="export_failed">Veriler dışa aktarılamadı.</string>
     <string name="import_title">İçe aktar</string>
-    <string name="drawer_other">Diğer</string>
+    <string name="nav_other">Diğer</string>
     <string name="graph_inspection_title">Bağlantı denetçisi</string>
     <string name="graph_inspection_middle">Ortada</string>
     <string name="graph_inspection_ends">Uçlarda</string>
@@ -179,4 +178,6 @@
     <string name="home_thanks_generous">Cömertliğiniz için teşekkürler!</string>
     <string name="home_ask_for_stars">Yıldız iste</string>
     <string name="home_give_stars">Yıldız ver</string>
+    <string name="nav_stars">Yıldızlar</string>
+    <string name="nav_gratitudes">Teşekkürler</string>
 </resources>

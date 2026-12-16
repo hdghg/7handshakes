@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 apretones de manos</string>
-    <string name="open_drawer">Abrir menú</string>
     <string name="menu_back">Atrás</string>
     <string name="menu_complete_gratitude">Completar</string>
     <string name="feed_title">Mis agradecimientos</string>
@@ -109,7 +108,7 @@
     <string name="export_all">Exportar todo</string>
     <string name="export_failed">No se pudieron exportar los datos.</string>
     <string name="import_title">Importar</string>
-    <string name="drawer_other">Otros</string>
+    <string name="nav_other">Otros</string>
     <string name="graph_inspection_title">Inspector de conexiones</string>
     <string name="graph_inspection_middle">En el medio</string>
     <string name="graph_inspection_ends">En los extremos</string>
@@ -180,4 +179,6 @@
     <string name="home_thanks_generous">¡Gracias por tu generosidad!</string>
     <string name="home_ask_for_stars">Pedir estrellas</string>
     <string name="home_give_stars">Dar estrellas</string>
+    <string name="nav_stars">Estrellas</string>
+    <string name="nav_gratitudes">Agradecimientos</string>
 </resources>

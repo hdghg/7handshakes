@@ -12,12 +12,14 @@ import io.github.hdghg.sevenhandshakes.MyAppDestinationsArgs.REVIEW_LINK_ARG
 import io.github.hdghg.sevenhandshakes.MyAppDestinationsArgs.TASK_ID_ARG
 import io.github.hdghg.sevenhandshakes.MyScreens.ADD_EDIT_TASK_SCREEN
 import io.github.hdghg.sevenhandshakes.MyScreens.TASK_DETAIL_SCREEN
+import io.github.hdghg.sevenhandshakes.ui.AppTab
 
 /**
  * Screens used in [MyAppDestinations]
  */
 private object MyScreens {
     const val HOME_SCREEN = "home"
+    const val OTHER_SCREEN = "other"
     const val FEED_SCREEN = "feed"
     const val TASK_DETAIL_SCREEN = "task"
     const val ADD_EDIT_TASK_SCREEN = "addEditTask"
@@ -65,6 +67,7 @@ object MyAppDestinationsArgs {
  */
 object MyAppDestinations {
     const val HOME_ROUTE = MyScreens.HOME_SCREEN
+    const val OTHER_ROUTE = MyScreens.OTHER_SCREEN
     const val FEED_ROUTE = MyScreens.FEED_SCREEN
     const val ADD_GRATITUDE_ROUTE = MyScreens.ADD_GRATITUDE_SCREEN
     const val CONTACTS_ROUTE = MyScreens.CONTACTS_SCREEN
@@ -90,70 +93,35 @@ object MyAppDestinations {
  * Models the navigation actions in the app.
  */
 class MyAppNavigationActions(private val navController: NavHostController) {
-    fun navigateToHome() {
-        navController.navigate(MyAppDestinations.HOME_ROUTE) {
+    /**
+     * Shows the screen of [tab]. Each tab keeps its own back stack: the one left behind is saved
+     * and the one of [tab] restored, and Back from any tab returns to the first one.
+     */
+    fun navigateToTab(tab: AppTab) {
+        navController.navigate(tab.route) {
             popUpTo(navController.graph.findStartDestination().id) {
                 saveState = true
             }
             launchSingleTop = true
-            restoreState = true
-        }
-    }
-
-    fun navigateToContacts() {
-        navController.navigate(MyAppDestinations.CONTACTS_ROUTE) {
-            // Pop up to the start destination of the graph to
-            // avoid building up a large stack of destinations
-            // on the back stack as users select items
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            // Avoid multiple copies of the same destination when
-            // reselecting the same item
-            launchSingleTop = true
-            // Restore state when reselecting a previously selected item
             restoreState = true
         }
     }
 
     fun navigateToIdentities() {
-        navController.navigate(MyAppDestinations.IDENTITIES_ROUTE) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navController.navigate(MyAppDestinations.IDENTITIES_ROUTE)
     }
 
     fun navigateToExport() {
-        navController.navigate(MyAppDestinations.EXPORT_ROUTE) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navController.navigate(MyAppDestinations.EXPORT_ROUTE)
     }
 
     fun navigateToImport() {
-        navController.navigate(MyAppDestinations.IMPORT_ROUTE) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navController.navigate(MyAppDestinations.IMPORT_ROUTE)
     }
 
+    /** Opens the connection inspector with empty fields. */
     fun navigateToGraphInspection() {
-        navController.navigate(MyScreens.GRAPH_INSPECTION_SCREEN) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navController.navigate(MyScreens.GRAPH_INSPECTION_SCREEN)
     }
 
     /**
@@ -210,13 +178,16 @@ class MyAppNavigationActions(private val navController: NavHostController) {
         }
     }
 
-    fun navigateToFeed(fromDrawer: Boolean) {
-        navController.navigate(MyAppDestinations.FEED_ROUTE) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = fromDrawer
+    /**
+     * Returns to the Stars screen, closing every screen above it without saving them,
+     * so the tabs they were in start from their own screen next time.
+     */
+    fun navigateToHome() {
+        if (!navController.popBackStack(MyAppDestinations.HOME_ROUTE, inclusive = false)) {
+            // Not on the back stack, which cannot happen while it is the start screen; open it anyway.
+            navController.navigate(MyAppDestinations.HOME_ROUTE) {
+                popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
             }
-            launchSingleTop = true
-            restoreState = fromDrawer
         }
     }
 

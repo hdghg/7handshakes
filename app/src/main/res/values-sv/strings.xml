@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 handslag</string>
-    <string name="open_drawer">Öppna menyn</string>
     <string name="menu_back">Tillbaka</string>
     <string name="menu_complete_gratitude">Klar</string>
     <string name="feed_title">Mina tack</string>
@@ -108,7 +107,7 @@
     <string name="export_all">Exportera allt</string>
     <string name="export_failed">Det gick inte att exportera data.</string>
     <string name="import_title">Importera</string>
-    <string name="drawer_other">Övrigt</string>
+    <string name="nav_other">Övrigt</string>
     <string name="graph_inspection_title">Anslutningsgranskare</string>
     <string name="graph_inspection_middle">I mitten</string>
     <string name="graph_inspection_ends">I ändarna</string>
@@ -179,4 +178,6 @@
     <string name="home_thanks_generous">Tack för din generositet!</string>
     <string name="home_ask_for_stars">Be om stjärnor</string>
     <string name="home_give_stars">Ge stjärnor</string>
+    <string name="nav_stars">Stjärnor</string>
+    <string name="nav_gratitudes">Tack</string>
 </resources>

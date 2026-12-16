@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 مصافحات</string>
-    <string name="open_drawer">فتح القائمة</string>
     <string name="menu_back">رجوع</string>
     <string name="menu_complete_gratitude">إتمام</string>
     <string name="feed_title">رسائل الشكر</string>
@@ -112,7 +111,7 @@
     <string name="export_all">تصدير الكل</string>
     <string name="export_failed">تعذّر تصدير البيانات.</string>
     <string name="import_title">استيراد</string>
-    <string name="drawer_other">أخرى</string>
+    <string name="nav_other">أخرى</string>
     <string name="graph_inspection_title">مفتش الاتصالات</string>
     <string name="graph_inspection_middle">في المنتصف</string>
     <string name="graph_inspection_ends">على الطرفين</string>
@@ -183,4 +182,6 @@
     <string name="home_thanks_generous">شكرًا على كرمك!</string>
     <string name="home_ask_for_stars">اطلب نجومًا</string>
     <string name="home_give_stars">امنح نجومًا</string>
+    <string name="nav_stars">النجوم</string>
+    <string name="nav_gratitudes">الشكر</string>
 </resources>

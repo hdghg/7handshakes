@@ -38,7 +38,6 @@ import io.github.hdghg.sevenhandshakes.ui.displayNameOrUnknown
 
 @Composable
 fun ContactsScreen(
-    openDrawer: () -> Unit,
     newContact: () -> Unit,
     openContact: (ContactRecord) -> Unit,
     modifier: Modifier = Modifier,
@@ -52,7 +51,6 @@ fun ContactsScreen(
         showUnknown = uiState.showUnknown,
         allHidden = uiState.allHidden,
         onShowUnknownChange = viewModel::setShowUnknown,
-        openDrawer = openDrawer,
         newContact = newContact,
         openContact = openContact,
         modifier = modifier,
@@ -67,7 +65,6 @@ private fun ContactsContent(
     showUnknown: Boolean,
     allHidden: Boolean,
     onShowUnknownChange: (Boolean) -> Unit,
-    openDrawer: () -> Unit,
     newContact: () -> Unit,
     openContact: (ContactRecord) -> Unit,
     modifier: Modifier = Modifier,
@@ -78,8 +75,7 @@ private fun ContactsContent(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             ContactsTopAppBar(
-                openDrawer = openDrawer,
-                showUnknown = showUnknown,
+                        showUnknown = showUnknown,
                 onShowUnknownChange = onShowUnknownChange,
             )
         },
@@ -173,7 +169,6 @@ fun ContactsScreenPreview() {
             showUnknown = false,
             allHidden = false,
             onShowUnknownChange = {},
-            openDrawer = {},
             newContact = {},
             openContact = {},
         )

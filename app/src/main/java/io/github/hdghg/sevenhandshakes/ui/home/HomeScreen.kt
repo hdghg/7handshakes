@@ -1,6 +1,8 @@
 package io.github.hdghg.sevenhandshakes.ui.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,7 +44,6 @@ import org.koin.compose.viewmodel.koinViewModel
 /** The app's first screen: the stars the selected identity received and gave, and ways to ask for or give more. */
 @Composable
 fun HomeScreen(
-    openDrawer: () -> Unit,
     openIdentities: () -> Unit,
     askForStars: () -> Unit,
     giveStars: () -> Unit,
@@ -48,7 +53,6 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeContent(
         uiState = uiState,
-        openDrawer = openDrawer,
         openIdentities = openIdentities,
         askForStars = askForStars,
         giveStars = giveStars,
@@ -59,7 +63,6 @@ fun HomeScreen(
 @Composable
 private fun HomeContent(
     uiState: HomeUiState,
-    openDrawer: () -> Unit,
     openIdentities: () -> Unit,
     askForStars: () -> Unit,
     giveStars: () -> Unit,
@@ -67,23 +70,47 @@ private fun HomeContent(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { HomeTopAppBar(openDrawer) },
+        topBar = { HomeTopAppBar() },
     ) { paddingValues ->
+        // Scrolls so the buttons stay reachable on short screens, under the picture.
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
-                .padding(dimensionResource(id = R.dimen.horizontal_margin)),
+                .verticalScroll(rememberScrollState()),
         ) {
-            when (uiState) {
-                HomeUiState.Loading -> CircularProgressIndicator()
-                HomeUiState.NoIdentity -> NoIdentity(openIdentities)
-                is HomeUiState.Balance -> StarBalance(uiState, askForStars, giveStars)
+            HeaderPicture()
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(id = R.dimen.horizontal_margin)),
+            ) {
+                when (uiState) {
+                    HomeUiState.Loading -> CircularProgressIndicator()
+                    HomeUiState.NoIdentity -> NoIdentity(openIdentities)
+                    is HomeUiState.Balance -> StarBalance(uiState, askForStars, giveStars)
+                }
             }
         }
     }
+}
+
+/**
+ * The app's picture, as on its store page: the ring of seven handshakes in a wider network.
+ * Fills the screen's width and keeps its proportions.
+ */
+@Composable
+private fun HeaderPicture(modifier: Modifier = Modifier) {
+    val picture = painterResource(id = R.drawable.drawer_header)
+    Image(
+        painter = picture,
+        contentDescription = null, // decorative; the title bar names the screen
+        contentScale = ContentScale.Crop,
+        modifier = modifier
+            .fillMaxWidth()
+            .aspectRatio(picture.intrinsicSize.width / picture.intrinsicSize.height),
+    )
 }
 
 @Composable
@@ -190,7 +217,6 @@ private fun HomeBalancePreview() {
         Surface {
             HomeContent(
                 uiState = HomeUiState.Balance(identityName = "Alice", received = 12, given = 15),
-                openDrawer = {},
                 openIdentities = {},
                 askForStars = {},
                 giveStars = {},
@@ -206,7 +232,6 @@ private fun HomeNoIdentityPreview() {
         Surface {
             HomeContent(
                 uiState = HomeUiState.NoIdentity,
-                openDrawer = {},
                 openIdentities = {},
                 askForStars = {},
                 giveStars = {},

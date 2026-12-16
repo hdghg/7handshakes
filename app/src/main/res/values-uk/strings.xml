@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">7 рукостискань</string>
-    <string name="open_drawer">Відкрити меню</string>
     <string name="menu_back">Назад</string>
     <string name="menu_complete_gratitude">Готово</string>
     <string name="feed_title">Мої подяки</string>
@@ -110,7 +109,7 @@
     <string name="export_all">Експортувати все</string>
     <string name="export_failed">Не вдалося експортувати дані.</string>
     <string name="import_title">Імпорт</string>
-    <string name="drawer_other">Інше</string>
+    <string name="nav_other">Інше</string>
     <string name="graph_inspection_title">Інспектор зв’язків</string>
     <string name="graph_inspection_middle">Посередині</string>
     <string name="graph_inspection_ends">На кінцях</string>
@@ -181,4 +180,6 @@
     <string name="home_thanks_generous">Дякуємо за вашу щедрість!</string>
     <string name="home_ask_for_stars">Попросити зірки</string>
     <string name="home_give_stars">Подарувати зірки</string>
+    <string name="nav_stars">Зірки</string>
+    <string name="nav_gratitudes">Подяки</string>
 </resources>

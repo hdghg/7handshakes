@@ -32,7 +32,7 @@ import io.github.hdghg.sevenhandshakes.ui.ExportTopAppBar
 /** Exports the contacts and reviews tables as a YAML file through the system share menu. */
 @Composable
 fun ExportScreen(
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ExportViewModel = koinViewModel(),
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -51,7 +51,7 @@ fun ExportScreen(
     }
     ExportContent(
         isExporting = uiState.isExporting,
-        openDrawer = openDrawer,
+        onBack = onBack,
         exportAll = viewModel::exportAll,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
@@ -78,7 +78,7 @@ private fun shareFile(context: Context, uri: Uri): Boolean {
 @Composable
 private fun ExportContent(
     isExporting: Boolean,
-    openDrawer: () -> Unit,
+    onBack: () -> Unit,
     exportAll: () -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -86,7 +86,7 @@ private fun ExportContent(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { ExportTopAppBar(openDrawer) },
+        topBar = { ExportTopAppBar(onBack) },
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -105,6 +105,6 @@ private fun ExportContent(
 @Composable
 private fun ExportScreenPreview() {
     Surface {
-        ExportContent(isExporting = false, openDrawer = {}, exportAll = {})
+        ExportContent(isExporting = false, onBack = {}, exportAll = {})
     }
 }
