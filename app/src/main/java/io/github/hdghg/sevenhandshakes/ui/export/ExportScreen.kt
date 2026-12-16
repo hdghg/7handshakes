@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -95,7 +96,7 @@ private fun ExportContent(
                 .padding(dimensionResource(id = R.dimen.horizontal_margin)),
         ) {
             Button(onClick = exportAll, enabled = !isExporting, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(id = R.string.export_all))
+                Text(text = stringResource(id = R.string.export_all), textAlign = TextAlign.Center)
             }
         }
     }

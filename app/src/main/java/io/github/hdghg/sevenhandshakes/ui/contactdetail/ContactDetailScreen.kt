@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -183,7 +184,7 @@ private fun ContactDetailContent(
                     )
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
                         TextButton(onClick = onInspectConnection) {
-                            Text(text = stringResource(id = R.string.summary_rating_details))
+                            Text(text = stringResource(id = R.string.summary_rating_details), textAlign = TextAlign.Center)
                         }
                     }
                 }
@@ -207,17 +208,17 @@ private fun DeleteContactDialog(isUsedByIdentity: Boolean, onConfirm: () -> Unit
         },
         confirmButton = {
             if (isUsedByIdentity) {
-                TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.ok)) }
+                TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.ok), textAlign = TextAlign.Center) }
             } else {
                 TextButton(onClick = onConfirm) {
-                    Text(text = stringResource(id = R.string.delete_contact_confirm), color = MaterialTheme.colorScheme.error)
+                    Text(text = stringResource(id = R.string.delete_contact_confirm), color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                 }
             }
         },
         dismissButton = if (isUsedByIdentity) {
             null
         } else {
-            { TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.cancel)) } }
+            { TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.cancel), textAlign = TextAlign.Center) } }
         },
     )
 }

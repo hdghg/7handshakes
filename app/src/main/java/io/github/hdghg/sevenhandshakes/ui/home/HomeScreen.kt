@@ -122,7 +122,7 @@ private fun NoIdentity(openIdentities: () -> Unit) {
     )
     Spacer(Modifier.height(24.dp))
     Button(onClick = openIdentities) {
-        Text(text = stringResource(id = R.string.home_open_identities))
+        Text(text = stringResource(id = R.string.home_open_identities), textAlign = TextAlign.Center)
     }
 }
 
@@ -185,10 +185,10 @@ private fun StarBalance(balance: HomeUiState.Balance, askForStars: () -> Unit, g
         modifier = Modifier.fillMaxWidth(),
     ) {
         OutlinedButton(onClick = askForStars, modifier = Modifier.weight(1f)) {
-            Text(text = stringResource(id = R.string.home_ask_for_stars))
+            Text(text = stringResource(id = R.string.home_ask_for_stars), textAlign = TextAlign.Center)
         }
         Button(onClick = giveStars, modifier = Modifier.weight(1f)) {
-            Text(text = stringResource(id = R.string.home_give_stars))
+            Text(text = stringResource(id = R.string.home_give_stars), textAlign = TextAlign.Center)
         }
     }
 }

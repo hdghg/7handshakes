@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hdghg.sevenhandshakes.R
@@ -151,7 +152,7 @@ private fun ReviewRequestContent(
                 modifier = Modifier.padding(bottom = margin / 2),
             )
             TextButton(onClick = { showAdditional = !showAdditional }) {
-                Text(text = stringResource(id = R.string.review_request_additional))
+                Text(text = stringResource(id = R.string.review_request_additional), textAlign = TextAlign.Center)
                 Icon(
                     imageVector = if (showAdditional) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                     // The button's text already names it; expanded or not is plain from what shows below.

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
@@ -140,7 +141,7 @@ private fun IdentitiesContent(
                     items(others, key = { it.identity.id }) { item ->
                         IdentityItem(item, onSharePrivateKey = { sharePrivateKey(item) }) {
                             TextButton(onClick = { selectIdentity(item.identity.id) }) {
-                                Text(stringResource(id = R.string.identity_select))
+                                Text(stringResource(id = R.string.identity_select), textAlign = TextAlign.Center)
                             }
                         }
                     }

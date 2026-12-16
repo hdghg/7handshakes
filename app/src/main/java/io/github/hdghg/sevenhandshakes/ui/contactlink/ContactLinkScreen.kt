@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -104,7 +105,7 @@ private fun ContactLinkContent(
                 }
             }
             Button(onClick = onSave, enabled = !isSaving, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(id = R.string.menu_save_contact))
+                Text(text = stringResource(id = R.string.menu_save_contact), textAlign = TextAlign.Center)
             }
         }
     }

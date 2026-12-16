@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import io.github.hdghg.sevenhandshakes.MyAppDestinations
 import io.github.hdghg.sevenhandshakes.R
 
@@ -40,7 +41,7 @@ fun AppBottomBar(selected: AppTab?, onSelect: (AppTab) -> Unit, modifier: Modifi
                 selected = tab == selected,
                 onClick = { onSelect(tab) },
                 icon = { Icon(tab.icon, contentDescription = null) },
-                label = { Text(text = stringResource(id = tab.label)) },
+                label = { Text(text = stringResource(id = tab.label), textAlign = TextAlign.Center) },
             )
         }
     }

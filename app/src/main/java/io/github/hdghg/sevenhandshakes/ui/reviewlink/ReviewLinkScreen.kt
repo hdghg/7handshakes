@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -74,7 +75,7 @@ private fun ReviewLinkContent(
         }
         ReviewDetailBody(review = review, modifier = Modifier.padding(paddingValues)) {
             Button(onClick = onSave, enabled = !isSaving, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(id = R.string.review_link_save))
+                Text(text = stringResource(id = R.string.review_link_save), textAlign = TextAlign.Center)
             }
         }
     }

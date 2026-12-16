@@ -15,6 +15,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import io.github.hdghg.sevenhandshakes.R
 import timber.log.Timber
 
@@ -83,7 +84,7 @@ fun LinkQrDialog(title: String, link: String, qrDescription: String, onDismiss: 
             )
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(text = stringResource(id = R.string.close)) }
+            TextButton(onClick = onDismiss) { Text(text = stringResource(id = R.string.close), textAlign = TextAlign.Center) }
         },
     )
 }

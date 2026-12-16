@@ -34,6 +34,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import org.koin.compose.viewmodel.koinViewModel
@@ -284,11 +285,11 @@ private fun DeleteReviewDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         text = { Text(text = stringResource(id = R.string.delete_review_message)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(text = stringResource(id = R.string.delete_contact_confirm), color = MaterialTheme.colorScheme.error)
+                Text(text = stringResource(id = R.string.delete_contact_confirm), color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.cancel)) }
+            TextButton(onClick = onDismiss) { Text(text = stringResource(id = android.R.string.cancel), textAlign = TextAlign.Center) }
         },
     )
 }
